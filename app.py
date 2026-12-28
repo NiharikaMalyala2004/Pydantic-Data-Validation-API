@@ -1,7 +1,8 @@
 from fastapi import FastAPI, HTTPException, status 
 from pydantic import BaseModel, Field, EmailStr, ConfigDict 
 from typing import Literal 
-from re import fullmatch app = FastAPI( 
+from re import fullmatch 
+app = FastAPI( 
   title="Student Registration API",    
   description="API with rigorous Pydantic validation",  
   version="1.0" ) 
@@ -62,11 +63,11 @@ def register_student(student: StudentInput):
         }
 #Add field_validator to the pydantic import:
 from pydantic import field_validator
-     @field_validator("name")
-     @classmethod
-     def check_name(cls, value):
-       if not fullmatch(r"[A-Za-z]+",value):
-         raise ValueError(
-           "Name must contain only letters and spaces"
+@field_validator("name")
+@classmethod
+  def check_name(cls, value):
+    if not fullmatch(r"[A-Za-z]+",value):
+        raise ValueError(
+            "Name must contain only letters and spaces"
          )
-       return value
+     return value
